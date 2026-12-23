@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LumaNotes — Ideas, Tutorials &amp; Build Logs</title>
+  <meta name="description" content="A vibrant, fast static blog ready for GitHub Pages. Share articles, tutorials, and project updates with built-in search, bookmarks, and post export." />
+  <meta property="og:title" content="LumaNotes — Ideas, Tutorials &amp; Build Logs" />
+  <meta property="og:description" content="A vibrant modern blog template built with plain HTML, CSS, and JavaScript for GitHub Pages." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ff5873'/%3E%3Cstop offset='50%25' stop-color='%23ff8c42'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 14l5.2 10.8L48 30l-10.8 5.2L32 46l-5.2-10.8L16 30l10.8-5.2L32 14z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandLink" aria-label="LumaNotes Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l2.6 5.4L20 11l-5.4 2.6L12 19l-2.6-5.4L4 11l5.4-2.6L12 3z" />
+          </svg>
+        </span>
+        <span id="brandName">LumaNotes</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#posts">Articles</a>
+        <a href="#about">About</a>
+        <a href="#newsletter">Updates</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="bookmarksFilterBtn" title="Show saved articles" aria-label="Show saved articles" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="Switch color theme" aria-label="Switch color theme">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-primary" id="openComposerBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span class="btn-label-desktop">Write Post</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-intro">
+          <h1>Stories, guides &amp; notes from the workshop.</h1>
+          <p id="siteTagline">Ideas, tutorials, and build logs published straight from GitHub.</p>
+        </div>
+
+        <article class="featured-card" id="featuredCard" role="button" tabindex="0" aria-label="Read featured article">
+          <img class="featured-media" id="featuredImg" src="assets/hero.jpg" alt="" />
+          <div class="featured-overlay" aria-hidden="true"></div>
+          <div class="featured-content">
+            <div class="featured-meta-row">
+              <span class="featured-badge">Featured</span>
+              <span id="featuredCategory">Updates</span>
+              <span aria-hidden="true">·</span>
+              <span id="featuredDate">Dec 23, 2026</span>
+              <span aria-hidden="true">·</span>
+              <span id="featuredReadTime">4 min read</span>
+            </div>
+            <h2 id="featuredTitle">Launching a Fast, Vibrant Blog with Plain HTML and GitHub Pages</h2>
+            <p id="featuredExcerpt">How a small set of static files, intentional color gradients, and thoughtful typography can create a home for your writing with zero build step.</p>
+            <div class="featured-actions">
+              <span class="btn btn-light">
+                Read article
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+              <button type="button" class="btn btn-ghost-light" id="featuredBookmarkBtn">Save for later</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="controls-section" id="posts" aria-label="Filter articles">
+      <div class="container">
+        <div class="controls-bar">
+          <div class="topic-pills" id="topicPills" role="tablist" aria-label="Article topics"></div>
+
+          <div class="toolbar-right">
+            <label class="search-wrap" for="searchInput">
+              <span class="sr-only">Search articles</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input type="search" id="searchInput" class="search-input" placeholder="Search posts... (/)" autocomplete="off" />
+            </label>
+
+            <label for="sortSelect" class="sr-only">Sort articles</label>
+            <select id="sortSelect" class="sort-select" aria-label="Sort articles">
+              <option value="newest">Newest first</option>
+              <option value="popular">Most liked</option>
+              <option value="shortest">Shortest read</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <span id="resultsCount">Showing 6 articles</span>
+          <button type="button" class="reset-link" id="resetFiltersBtn" hidden>Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="posts-section" aria-label="All articles">
+      <div class="container">
+        <div class="posts-grid" id="postsGrid"></div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-card">
+            <div>
+              <div class="author-row">
+                <div class="avatar" id="authorInitials" aria-hidden="true">YN</div>
+                <div>
+                  <h3 id="authorName">Your Name</h3>
+                  <span id="authorRole">Creator &amp; Developer · Built for GitHub Pages</span>
+                </div>
+              </div>
+              <p>Welcome to this publishing space. Customize your name, bio, and social link in <code>posts.js</code>, or click <strong>Write Post</strong> to draft a new article in the browser and download an updated file ready to push to GitHub.</p>
+            </div>
+            <div class="about-stats">
+              <div class="stat-item">
+                <strong id="statPosts">6</strong>
+                <span>Published posts</span>
+              </div>
+              <div class="stat-item">
+                <strong id="statSaved">0</strong>
+                <span>Saved bookmarks</span>
+              </div>
+              <div class="stat-item">
+                <strong id="statLikes">0</strong>
+                <span>Total likes</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="newsletter-card" id="newsletter">
+            <div>
+              <h3>Stay in the loop</h3>
+              <p>Get a calm note whenever a new guide, project log, or essay lands on this blog. No noise, just useful posts.</p>
+            </div>
+            <div>
+              <form class="newsletter-form" id="newsletterForm">
+                <label for="newsletterEmail" class="sr-only">Email address</label>
+                <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="you@example.com" required />
+                <button type="submit" class="btn btn-light">Subscribe</button>
+              </form>
+              <p class="newsletter-note" id="newsletterNote">Static demo form — connect Buttondown, ConvertKit, or Formspree anytime.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footerCopyright">&copy; 2026 LumaNotes. Published with GitHub Pages.</span>
+      <div class="footer-links">
+        <button type="button" id="exportPostsBtn">Download posts.js</button>
+        <a id="githubLink" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden>
+    <div class="modal-panel" id="readerPanel">
+      <div class="modal-progress" aria-hidden="true">
+        <div class="modal-progress-bar" id="readerProgressBar"></div>
+      </div>
+      <div class="modal-topbar">
+        <span class="category-tag" id="readerCategoryBadge">Updates</span>
+        <div class="modal-topbar-actions">
+          <button type="button" class="icon-btn" id="readerLikeBtn" title="Like this article" aria-label="Like this article">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="readerBookmarkBtn" title="Bookmark article" aria-label="Bookmark article">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="readerShareBtn" title="Copy article link" aria-label="Copy article link">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="readerCloseBtn" title="Close reader (Esc)" aria-label="Close reader">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="readerHero"></div>
+      <div class="article-content">
+        <h2 class="article-title" id="readerTitle"></h2>
+        <div class="article-byline" id="readerByline"></div>
+        <div class="article-prose" id="readerBody"></div>
+        <div class="article-tags" id="readerTags"></div>
+        <div class="article-nav" id="readerNav"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post Composer Modal -->
+  <div class="modal-backdrop" id="composerModal" role="dialog" aria-modal="true" aria-labelledby="composerTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-topbar">
+        <strong style="font-family: var(--font-display); font-size: 0.95rem;">Write a New Post</strong>
+        <button type="button" class="icon-btn" id="composerCloseBtn" title="Close composer (Esc)" aria-label="Close composer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form class="composer-body" id="composerForm">
+        <h2 id="composerTitle">Draft &amp; publish locally</h2>
+        <p class="composer-sub">New posts appear right away in your browser. Click <strong>Download posts.js</strong> afterward to commit them permanently to GitHub.</p>
+
+        <div class="form-field">
+          <label for="postTitleInput">Title</label>
+          <input type="text" id="postTitleInput" placeholder="e.g., Five Lessons From My Weekend Project" required maxlength="120" />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="postCategoryInput">Topic</label>
+            <select id="postCategoryInput">
+              <option value="Updates">Updates</option>
+              <option value="Tutorials">Tutorials</option>
+              <option value="Design">Design</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Notes">Notes</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="postTagsInput">Tags (comma separated)</label>
+            <input type="text" id="postTagsInput" placeholder="html, css, update" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="postExcerptInput">Short summary</label>
+          <input type="text" id="postExcerptInput" placeholder="A concise one-sentence hook shown on the card" required maxlength="220" />
+        </div>
+
+        <div class="form-field">
+          <label>Cover gradient</label>
+          <div class="swatch-row" id="gradientSwatches"></div>
+        </div>
+
+        <div class="form-field">
+          <label for="postCoverInput">Optional cover image URL</label>
+          <input type="text" id="postCoverInput" placeholder="assets/my-cover.jpg or leave empty for gradient" />
+        </div>
+
+        <div class="form-field">
+          <label for="postBodyInput">Article content (separate paragraphs with a blank line; use <code>## </code> for headings, <code>- </code> for bullets, <code>&gt; </code> for quotes)</label>
+          <textarea id="postBodyInput" placeholder="Write your update here...&#10;&#10;## What I built&#10;- Clean static page&#10;- Vibrant gradient theme" required></textarea>
+        </div>
+
+        <div class="composer-actions">
+          <button type="button" class="btn btn-secondary" id="composerExportBtn">Download posts.js</button>
+          <div class="composer-actions-group">
+            <button type="button" class="btn btn-secondary" id="composerCancelBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Publish to feed</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="posts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
